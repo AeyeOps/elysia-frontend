@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(/opt/elysia/elysia/**)",
+      "Read(/opt/elysia/elysia/util/**)",
+      "Read(/opt/elysia/tmp/specs/**)",
+      "Read(/opt/elysia/docs/API/**)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

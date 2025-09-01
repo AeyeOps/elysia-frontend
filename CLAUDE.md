@@ -43,6 +43,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Use existing UI components from `components/ui/` rather than creating new ones
 - Maintain consistent code style with surrounding code
 - Always run `npm run build` to validate changes before completion
+- **NEVER use emojis in code, comments, or documentation** unless explicitly requested by the user
 
 ### Communication Style
 - Provide brief, actionable responses

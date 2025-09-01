@@ -1,5 +1,6 @@
 import { ConfigListPayload } from "@/app/types/payloads";
 import { host } from "@/app/components/host";
+import { extractErrorMessage, logApiError } from "./utils/errorHandler";
 
 export async function getConfigList(
   user_id: string | null | undefined
@@ -24,11 +25,14 @@ export async function getConfigList(
     });
 
     if (!response.ok) {
-      console.error(
-        `Get Config List error! status: ${response.status} ${response.statusText}`
+      const errorMessage = await extractErrorMessage(
+        response,
+        "Get Config List error"
       );
+      logApiError("Get Config List", response.status, errorMessage);
+      
       return {
-        error: `Get Config List error! status: ${response.status} ${response.statusText}`,
+        error: errorMessage,
         configs: [],
         warnings: [],
       };

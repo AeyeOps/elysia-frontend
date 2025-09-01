@@ -16,7 +16,7 @@ export function useConfigValidation(
 ) {
   // Dynamic validation based on current config values
   const currentValidation = useMemo(() => {
-    if (!currentUserConfig) {
+    if (!currentUserConfig || !currentUserConfig.settings) {
       return {
         wcd_url: false,
         wcd_api_key: false,
@@ -30,20 +30,20 @@ export function useConfigValidation(
     const isWeaviateLocal = currentUserConfig.settings?.WEAVIATE_IS_LOCAL as boolean;
 
     return {
-      wcd_url: Boolean(currentUserConfig.settings.WCD_URL?.trim()),
-      wcd_api_key: isWeaviateLocal ? true : Boolean(currentUserConfig.settings.WCD_API_KEY?.trim()),
-      base_provider: Boolean(currentUserConfig.settings.BASE_PROVIDER?.trim()),
-      base_model: Boolean(currentUserConfig.settings.BASE_MODEL?.trim()),
+      wcd_url: Boolean(currentUserConfig.settings?.WCD_URL?.trim()),
+      wcd_api_key: isWeaviateLocal ? true : Boolean(currentUserConfig.settings?.WCD_API_KEY?.trim()),
+      base_provider: Boolean(currentUserConfig.settings?.BASE_PROVIDER?.trim()),
+      base_model: Boolean(currentUserConfig.settings?.BASE_MODEL?.trim()),
       complex_provider: Boolean(
-        currentUserConfig.settings.COMPLEX_PROVIDER?.trim()
+        currentUserConfig.settings?.COMPLEX_PROVIDER?.trim()
       ),
-      complex_model: Boolean(currentUserConfig.settings.COMPLEX_MODEL?.trim()),
+      complex_model: Boolean(currentUserConfig.settings?.COMPLEX_MODEL?.trim()),
     };
   }, [currentUserConfig]);
 
   // API key validation for models - checks if required API keys are available
   const getMissingApiKeys = useMemo(() => {
-    if (!currentUserConfig || !modelsData) return [];
+    if (!currentUserConfig || !currentUserConfig.settings || !modelsData) return [];
 
     const missingKeys: string[] = [];
     const availableKeys = Object.keys(

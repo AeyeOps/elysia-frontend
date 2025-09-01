@@ -189,7 +189,7 @@ export const SessionProvider = ({
     const user_object = await initializeUser(id);
     setLoadingConfig(true);
 
-    if (user_object.error) {
+    if (user_object.error && user_object.error.trim() !== "") {
       console.error(user_object.error);
       showErrorToast("Failed to Initialize User", user_object.error);
       return;

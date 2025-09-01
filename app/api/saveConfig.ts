@@ -1,6 +1,7 @@
 import { ConfigPayload } from "@/app/types/payloads";
 import { host } from "@/app/components/host";
 import { BackendConfig, FrontendConfig } from "../types/objects";
+import { extractErrorMessage, logApiError } from "./utils/errorHandler";
 
 export async function saveConfig(
   user_id: string | null | undefined,
@@ -34,11 +35,14 @@ export async function saveConfig(
     );
 
     if (!response.ok) {
-      console.error(
-        `Saving Config error! status: ${response.status} ${response.statusText}`
+      const errorMessage = await extractErrorMessage(
+        response,
+        "Saving Config error"
       );
+      logApiError("Saving Config", response.status, errorMessage);
+      
       return {
-        error: `Saving Config error! status: ${response.status} ${response.statusText}`,
+        error: errorMessage,
         config: null,
         frontend_config: null,
         warnings: [],

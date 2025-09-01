@@ -1,6 +1,7 @@
 import { CollectionPayload } from "@/app/types/payloads";
 import { host } from "@/app/components/host";
 import { Collection } from "../types/objects";
+import { extractErrorMessage, logApiError } from "./utils/errorHandler";
 
 export async function getCollections(
   user_id: string | null | undefined,
@@ -17,9 +18,13 @@ export async function getCollections(
     });
 
     if (!response.ok) {
-      console.error(
-        `Get Collections error! status: ${response.status} ${response.statusText}`,
+      const errorMessage = await extractErrorMessage(
+        response,
+        "Get Collections error"
       );
+      logApiError("Get Collections", response.status, errorMessage);
+      
+      // TODO: Should return error information to display to user
       return [];
     }
 

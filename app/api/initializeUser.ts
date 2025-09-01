@@ -1,5 +1,6 @@
 import { UserInitPayload } from "@/app/types/payloads";
 import { host } from "@/app/components/host";
+import { extractErrorMessage, logApiError } from "./utils/errorHandler";
 
 export async function initializeUser(
   user_id: string
@@ -14,11 +15,14 @@ export async function initializeUser(
     });
 
     if (!response.ok) {
-      console.error(
-        `Initializing user failed! status: ${response.status}, error: ${response.statusText}`
+      const errorMessage = await extractErrorMessage(
+        response,
+        "Failed to initialize user"
       );
+      logApiError("Initializing user", response.status, errorMessage);
+      
       return {
-        error: "Failed to initialize user",
+        error: errorMessage,
         user_exists: false,
         config: null,
         frontend_config: null,
