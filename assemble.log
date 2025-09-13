@@ -1,0 +1,117 @@
+/home/steve/ccmax2_1/shell-snapshots/snapshot-bash-1756756658743-5rkeyv.sh: line 348: _load_nvm: command not found
+
+> elysia@0.2.5 assemble:clean
+> rm -rf .next out && cross-env NEXT_PUBLIC_IS_STATIC=true next build && chmod +x export.sh && ./export.sh
+
+  ▲ Next.js 14.2.25
+
+   Creating an optimized production build ...
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+
+./app/components/chat/FlowDisplay.tsx
+337:6  Warning: React Hook useEffect has missing dependencies: 'createNodesEdges', 'setEdges', and 'setNodes'. Either include them or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/components/chat/QueryInput.tsx
+44:6  Warning: React Hook useEffect has missing dependencies: 'addDisplacement' and 'addDistortion'. Either include them or remove the dependency array. If 'addDisplacement' changes too often, find the parent component that defines it and wrap that definition in useCallback.  react-hooks/exhaustive-deps
+
+./app/components/chat/RenderChat.tsx
+104:6  Warning: React Hook useEffect has a missing dependency: 'buildRefMap'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/components/chat/RenderDisplayView.tsx
+61:6  Warning: React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+75:6  Warning: React Hook useEffect has a missing dependency: 'onClose'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/components/chat/components/DisplayPagination.tsx
+98:6  Warning: React Hook useEffect has missing dependencies: 'goToNext' and 'goToPrevious'. Either include them or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/components/chat/displays/ChartTable/AggregationDisplay.tsx
+194:6  Warning: React Hook useEffect has a missing dependency: 'createTableDataPerCollection'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/components/configuration/hooks/useConfigState.ts
+89:6  Warning: React Hook useEffect has a missing dependency: 'currentUserConfig'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/components/configuration/hooks/useTreeConfigState.ts
+109:6  Warning: React Hook useEffect has a missing dependency: 'fetchTreeConfig'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/components/contexts/CollectionContext.tsx
+42:6  Warning: React Hook useEffect has a missing dependency: 'fetchCollections'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+46:6  Warning: React Hook useEffect has a missing dependency: 'fetchCollections'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/components/contexts/ConversationContext.tsx
+874:6  Warning: React Hook useEffect has a missing dependency: 'loadConversationsFromDB'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+878:6  Warning: React Hook useEffect has a missing dependency: 'loadConversationsFromDB'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+944:6  Warning: React Hook useEffect has missing dependencies: 'changePage', 'conversations', and 'retrieveConversation'. Either include them or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/components/contexts/ProcessingContext.tsx
+120:6  Warning: React Hook useEffect has missing dependencies: 'fetchCollections', 'finishProcessingSocket', 'showErrorToast', and 'updateProcessingSocket'. Either include them or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/components/contexts/SessionContext.tsx
+166:6  Warning: React Hook useEffect has a missing dependency: 'initUser'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+190:6  Warning: React Hook useEffect has a missing dependency: 'initUser'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/components/contexts/SocketContext.tsx
+113:6  Warning: React Hook useEffect has missing dependencies: 'handleAllConversationsError', 'handleWebsocketMessage', 'setAllConversationStatuses', 'showErrorToast', and 'showSuccessToast'. Either include them or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/components/contexts/ToastContext.tsx
+248:5  Warning: React Hook useCallback has a missing dependency: 'showErrorToast'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/components/debugging/debug.tsx
+29:6  Warning: React Hook useEffect has a missing dependency: 'updateDebug'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/components/explorer/DataExplorer.tsx
+171:6  Warning: React Hook useEffect has missing dependencies: 'pageSize', 'setPage', and 'setSortOn'. Either include them or remove the dependency array.  react-hooks/exhaustive-deps
+195:6  Warning: React Hook useEffect has a missing dependency: 'loadCollectionData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+199:6  Warning: React Hook useEffect has a missing dependency: 'loadCollectionMetadata'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/components/navigation/SidebarComponent.tsx
+107:6  Warning: React Hook useEffect has missing dependencies: 'changePage' and 'loadingCollections'. Either include them or remove the dependency array.  react-hooks/exhaustive-deps
+118:13  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+213:19  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./app/components/threejs/Globe.tsx
+261:6  Warning: React Hook useMemo has an unnecessary dependency: 'camera'. Either exclude it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/pages/ChatPage.tsx
+177:6  Warning: React Hook useEffect has a missing dependency: 'getRandomPrompts'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/pages/DisplayPage.tsx
+61:6  Warning: React Hook useEffect has a missing dependency: 'queries'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/pages/EvalPage.tsx
+116:6  Warning: React Hook useEffect has a missing dependency: 'fetchMetadata'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/pages/FeedbackPage.tsx
+152:6  Warning: React Hook useEffect has a missing dependency: 'fetchFeedbackData'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./app/pages/SettingsPage.tsx
+229:6  Warning: React Hook useEffect has a missing dependency: 'updateUnsavedChanges'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/basic-features/eslint#disabling-rules
+   Collecting page data ...
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ ✓ Generating static pages (5/5)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    643 kB          868 kB
+├ ○ /_not-found                          876 B          88.5 kB
+└ ○ /icon.svg                            0 B                0 B
++ First Load JS shared by all            87.6 kB
+  ├ chunks/117-25e58301f848c60f.js       31.9 kB
+  ├ chunks/fd9d1056-46f8d054f716b978.js  53.6 kB
+  └ other shared chunks (total)          2.13 kB
+
+
+○  (Static)  prerendered as static content
+
+Clearing Next.js cache...
+Copying files from 'out' to '../elysia/elysia/api/static'...
+Export completed successfully!

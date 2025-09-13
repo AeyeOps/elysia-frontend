@@ -53,7 +53,7 @@ const ThreadPreviewCard: React.FC<ThreadPreviewCardProps> = ({
             </p>
           </div>
           <p className="text-primary text-xs overflow-hidden text-ellipsis line-clamp-1">
-            {thread.ELYSIA_SUMMARY || thread.messages[0].content}
+            {thread.ELYSIACTL_SUMMARY || thread.messages[0].content}
           </p>
         </div>
       </div>

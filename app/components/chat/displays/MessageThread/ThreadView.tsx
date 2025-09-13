@@ -33,8 +33,8 @@ const ThreadView: React.FC<ThreadViewProps> = ({ thread }) => {
         <div className="flex flex-row w-full justify-between gap-2">
           <div className="flex flex-col gap-2">
             <p className="text-xl font-bold text-primary">{authorsTitle}</p>
-            {thread.ELYSIA_SUMMARY && (
-              <p className="text-sm text-secondary">{thread.ELYSIA_SUMMARY}</p>
+            {thread.ELYSIACTL_SUMMARY && (
+              <p className="text-sm text-secondary">{thread.ELYSIACTL_SUMMARY}</p>
             )}
           </div>
         </div>

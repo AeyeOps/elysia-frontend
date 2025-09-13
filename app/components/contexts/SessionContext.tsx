@@ -47,6 +47,9 @@ export const SessionContext = createContext<{
   fetchConversationFlag: boolean;
   updateUnsavedChanges: (unsaved: boolean) => void;
   unsavedChanges: boolean;
+  validateSession: () => boolean;
+  recoverSession: () => Promise<boolean>;
+  clearSession: () => void;
 }>({
   mode: "home",
   id: "",
@@ -71,6 +74,9 @@ export const SessionContext = createContext<{
   fetchConversationFlag: false,
   updateUnsavedChanges: () => {},
   unsavedChanges: false,
+  validateSession: () => false,
+  recoverSession: async () => false,
+  clearSession: () => {},
 });
 
 export const SessionProvider = ({
@@ -102,6 +108,8 @@ export const SessionProvider = ({
     useState<boolean>(false);
 
   const [unsavedChanges, setUnsavedChanges] = useState<boolean>(false);
+  const recoveryInProgress = useRef<boolean>(false);
+  const lastRecoveryAttempt = useRef<number>(0);
 
   const triggerFetchCollection = () => {
     setFetchCollectionFlag((prev) => !prev);
@@ -163,6 +171,30 @@ export const SessionProvider = ({
     initUser();
   }, [id]);
 
+  // Session recovery event listener
+  useEffect(() => {
+    const handleSessionExpired = (event: CustomEvent) => {
+      console.log('Session expired event received:', event.detail);
+      
+      // Prevent duplicate recovery attempts
+      if (recoveryInProgress.current) {
+        return;
+      }
+      
+      // Only attempt recovery if we have a device ID
+      if (id) {
+        initUser(true);
+      }
+    };
+
+    // Listen for session-expired events from errorParser
+    window.addEventListener('session-expired', handleSessionExpired as EventListener);
+
+    return () => {
+      window.removeEventListener('session-expired', handleSessionExpired as EventListener);
+    };
+  }, [id]);
+
   useEffect(() => {
     if (pathname === "/") {
       setMode("home");
@@ -182,16 +214,48 @@ export const SessionProvider = ({
     }
   }, [pathname]);
 
-  const initUser = async () => {
+  const initUser = async (isRecovery = false) => {
     if (!id) {
       return;
     }
+
+    // Debouncing: prevent rapid re-initialization attempts
+    const now = Date.now();
+    if (isRecovery && now - lastRecoveryAttempt.current < 2000) {
+      return;
+    }
+
+    if (isRecovery) {
+      lastRecoveryAttempt.current = now;
+      recoveryInProgress.current = true;
+      // Clear stale data before recovery
+      setUserConfig(null);
+      setConfigIDs([]);
+      setCorrectSettings(null);
+      initialized.current = false;
+    }
+
     const user_object = await initializeUser(id);
     setLoadingConfig(true);
 
     if (user_object.error && user_object.error.trim() !== "") {
       console.error(user_object.error);
+      
+      // Check for specific session-related errors
+      const errorMsg = user_object.error.toLowerCase();
+      const isSessionError = errorMsg.includes("session not initialized") || 
+                           errorMsg.includes("unauthorized") || 
+                           errorMsg.includes("invalid session");
+      
+      if (isSessionError && !isRecovery) {
+        // Emit session-expired event to trigger recovery
+        window.dispatchEvent(new CustomEvent('session-expired', {
+          detail: { error: user_object.error }
+        }));
+      }
+      
       showErrorToast("Failed to Initialize User", user_object.error);
+      if (isRecovery) recoveryInProgress.current = false;
       return;
     }
 
@@ -206,7 +270,14 @@ export const SessionProvider = ({
     });
     setCorrectSettings(user_object.correct_settings);
     setLoadingConfig(false);
-    showSuccessToast("User Initialized");
+    
+    if (isRecovery) {
+      showSuccessToast("Session Recovered", "Connection restored successfully");
+      recoveryInProgress.current = false;
+    } else {
+      showSuccessToast("User Initialized");
+    }
+    
     initialized.current = true;
   };
 
@@ -351,6 +422,70 @@ export const SessionProvider = ({
     triggerFetchCollection();
   };
 
+  const validateSession = (): boolean => {
+    // Check if we have basic session requirements
+    if (!id || !initialized.current) {
+      return false;
+    }
+    
+    // Check if user config is loaded
+    if (!userConfig) {
+      return false;
+    }
+    
+    // Check if recovery is not in progress
+    if (recoveryInProgress.current) {
+      return false;
+    }
+    
+    return true;
+  };
+
+  const recoverSession = async (): Promise<boolean> => {
+    if (!id) {
+      console.warn('Cannot recover session: no device ID');
+      return false;
+    }
+    
+    if (recoveryInProgress.current) {
+      console.log('Recovery already in progress');
+      return false;
+    }
+    
+    try {
+      console.log('Starting session recovery...');
+      await initUser(true); // Force recovery mode
+      return validateSession();
+    } catch (error) {
+      console.error('Session recovery failed:', error);
+      showErrorToast('Recovery Failed', 'Unable to restore session');
+      return false;
+    }
+  };
+
+  const clearSession = (): void => {
+    // Clear all session state
+    setUserConfig(null);
+    setConfigIDs([]);
+    setCorrectSettings(null);
+    initialized.current = false;
+    recoveryInProgress.current = false;
+    setLoadingConfig(false);
+    setLoadingConfigs(false);
+    setSavingConfig(false);
+    setUnsavedChanges(false);
+    
+    // Clear any browser storage if needed
+    try {
+      localStorage.removeItem('userConfig');
+      localStorage.removeItem('sessionToken');
+    } catch {
+      // Ignore localStorage errors
+    }
+    
+    console.log('Session cleared');
+  };
+
   return (
     <SessionContext.Provider
       value={{
@@ -377,6 +512,9 @@ export const SessionProvider = ({
         fetchConversationFlag,
         updateUnsavedChanges,
         unsavedChanges,
+        validateSession,
+        recoverSession,
+        clearSession,
       }}
     >
       {children}

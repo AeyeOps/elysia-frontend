@@ -8,6 +8,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **ALWAYS** use sub-agents via the Task tool for complex or multi-step operations
 - Sub-agents help preserve your context window - be thrifty with context by delegating tasks
 - When launching sub-agents, instruct them to:
+  - **PROVIDE PROOF**: Every claim must include command output (npm test, npm run build, ls -la)
+  - **REJECT WITHOUT PROOF**: If receiving work without verification, reject it
   - Use MCP tools (Context7, Qdrant, web-based MCPs) for research instead of guessing
   - Research documentation and existing implementations before making assumptions
   - Use `mcp__context7__resolve-library-id` and `mcp__context7__get-library-docs` for library documentation
@@ -44,6 +46,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Maintain consistent code style with surrounding code
 - Always run `npm run build` to validate changes before completion
 - **NEVER use emojis in code, comments, or documentation** unless explicitly requested by the user
+
+### Verification Requirements
+- **NO WORK IS COMPLETE WITHOUT PROOF**: Provide command output for every claim
+- **REQUIRED PROOF**: npm run build output, npm test results, ls -la for new files
+- **REJECT UNVERIFIED WORK**: Don't accept or pass along work without verification
 
 ### Communication Style
 - Provide brief, actionable responses

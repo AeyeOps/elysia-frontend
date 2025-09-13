@@ -93,11 +93,11 @@ const TicketView: React.FC<TicketViewProps> = ({ ticket }) => {
           <div className="flex flex-col p-4 justify-start items-start overflow-x-auto">
             <MarkdownFormat text={ticket.content} />
           </div>
-          {ticket.ELYSIA_SUMMARY && (
+          {ticket.ELYSIACTL_SUMMARY && (
             <div className="flex flex-col gap-2 w-full p-4 pt-0">
               <p className="text-sm font-bold text-secondary">Summary</p>
               <p className="text-xs text-primary font-normal">
-                {ticket.ELYSIA_SUMMARY}
+                {ticket.ELYSIACTL_SUMMARY}
               </p>
               <Separator />
             </div>

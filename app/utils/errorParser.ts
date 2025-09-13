@@ -1,4 +1,4 @@
-import { ElysiaError, ElysiaErrorResponse } from '@/app/types/errors';
+import { ElysiaError, ElysiaErrorResponse } from '../types/errors';
 import { toast } from '@/hooks/useToast';
 
 export class ElysiaAPIClient {
@@ -82,14 +82,14 @@ export class ElysiaAPIClient {
     // Show notification
     toast({
       title: "Session Expired",
-      description: "Please log in again to continue",
+      description: "Attempting to recover session...",
       variant: "warning",
     });
     
-    // Redirect to login after brief delay
-    setTimeout(() => {
-      window.location.href = '/login';
-    }, 1500);
+    // Emit session-expired event for SessionContext to handle
+    window.dispatchEvent(new CustomEvent('session-expired', {
+      detail: { status: 401, message: 'Session expired, attempting recovery' }
+    }));
   }
 
   handleNotFound(message: string): void {

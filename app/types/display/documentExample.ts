@@ -172,7 +172,7 @@ export const documentResponse: any = {
           query_output: {
             target_collections: [
               "Weaviate_documentation",
-              "ELYSIA_CHUNKED_weaviate_blogs__",
+              "ELYSIACTL_CHUNKED_weaviate_blogs__",
             ],
             search_type: "hybrid",
             search_query: "what is Weaviate?",
@@ -333,7 +333,7 @@ export const documentResponse: any = {
           query_output: {
             target_collections: [
               "Weaviate_documentation",
-              "ELYSIA_CHUNKED_weaviate_blogs__",
+              "ELYSIACTL_CHUNKED_weaviate_blogs__",
             ],
             search_type: "hybrid",
             search_query: "what is Weaviate?",

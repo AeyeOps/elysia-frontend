@@ -130,7 +130,7 @@ export default function Home() {
 
     const feedbackData = await getCollectionData(
       id,
-      "ELYSIA_FEEDBACK__",
+      "ELYSIACTL_FEEDBACK__",
       feedbackPage - 1, // Convert from 1-based UI to 0-based API
       feedbackPageSize,
       feedbackSortOn,

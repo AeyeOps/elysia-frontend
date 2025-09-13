@@ -1,11 +1,11 @@
 # Weaviate Schema Mismatch Issue
 
 ## Errors
-1. **Loading configs**: `no such prop with name 'user_id' found in class 'ELYSIA_CONFIG__'`
-2. **Saving configs**: `no such prop with name 'default' found in class 'ELYSIA_CONFIG__'`
+1. **Loading configs**: `no such prop with name 'user_id' found in class 'ELYSIACTL_CONFIG__'`
+2. **Saving configs**: `no such prop with name 'default' found in class 'ELYSIACTL_CONFIG__'`
 
 ## Root Cause
-The Weaviate collection schema doesn't match what the application expects. The `ELYSIA_CONFIG__` collection is missing critical properties:
+The Weaviate collection schema doesn't match what the application expects. The `ELYSIACTL_CONFIG__` collection is missing critical properties:
 - `user_id` - required for filtering configs by user
 - `default` - required for marking default configurations
 

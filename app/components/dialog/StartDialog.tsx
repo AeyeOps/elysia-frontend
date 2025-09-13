@@ -25,7 +25,7 @@ import { RouterContext } from "../contexts/RouterContext";
 
 const StartDialog: React.FC = () => {
   const { changePage } = useContext(RouterContext);
-  const dontShowAgainKey = "ELYSIA_START_DIALOG_DONT_SHOW_AGAIN";
+  const dontShowAgainKey = "ELYSIACTL_START_DIALOG_DONT_SHOW_AGAIN";
   const { correctSettings } = useContext(SessionContext);
   const [open, setOpen] = useState(() => {
     // Check if we're in the browser environment

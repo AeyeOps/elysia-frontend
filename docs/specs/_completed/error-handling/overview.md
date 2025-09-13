@@ -114,7 +114,7 @@ if (!response.ok) {
 ## Security Considerations
 
 ### What NOT to Expose
-- Internal collection names (e.g., ELYSIA_CONFIG_xyz)
+- Internal collection names (e.g., ELYSIACTL_CONFIG_xyz)
 - Database connection strings
 - Stack traces or file paths
 - Internal user IDs or tokens
